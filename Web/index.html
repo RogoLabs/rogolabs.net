@@ -97,6 +97,111 @@
             "@graph": [
                 {
                     "@type": "Event",
+                    "@id": "https://rogolabs.net/#event-abertay-hacksoc-2026",
+                    "name": "You Found a Bug. Now Keep Quiet for 90 Days.",
+                    "startDate": "2026-12-02T19:00+00:00",
+                    "endDate": "2026-12-02T21:00+00:00",
+                    "eventStatus": "https://schema.org/EventCompleted",
+                    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                    "location": {
+                        "@type": "Place",
+                        "name": "Ethical Hacking Society, Abertay University",
+                        "address": {
+                            "@type": "PostalAddress",
+                            "addressLocality": "Dundee",
+                            "addressCountry": "GB"
+                        }
+                    },
+                    "performer": { "@id": "https://rogolabs.net/#jerry" },
+                    "workFeatured": {
+                        "@type": "CreativeWork",
+                        "name": "You Found a Bug. Now Keep Quiet for 90 Days. Slides",
+                        "fileFormat": "application/pdf",
+                        "contentUrl": "https://rogolabs.net/Talks/You-Found-a-Bug.pdf",
+                        "url": "https://rogolabs.net/Talks/You-Found-a-Bug.pdf"
+                    },
+                    "description": "Why vulnerability embargoes exist, how they break, and why the finder pays for the silence. Covers Meltdown and Spectre, Kaminsky's DNS flaw, Log4Shell, Heartbleed, KRACK and PHP2Shell, what the gap between a CVE ID being reserved and published does and does not show, and how to set your own terms on a first disclosure.",
+                    "about": [
+                        "Coordinated Vulnerability Disclosure",
+                        "Vulnerability Embargoes",
+                        "CVE Program",
+                        "Security Research",
+                        "Cybersecurity"
+                    ],
+                    "url": "https://hacksoc.co.uk/"
+                },
+                {
+                    "@type": "Event",
+                    "@id": "https://rogolabs.net/#event-abertay-seminar-2026",
+                    "name": "Why There Cannot Be Too Many CVEs",
+                    "startDate": "2026-12-02T15:00+00:00",
+                    "endDate": "2026-12-02T16:00+00:00",
+                    "eventStatus": "https://schema.org/EventCompleted",
+                    "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
+                    "location": {
+                        "@type": "Place",
+                        "name": "Departmental Seminar, Abertay University",
+                        "address": {
+                            "@type": "PostalAddress",
+                            "addressLocality": "Dundee",
+                            "addressCountry": "GB"
+                        }
+                    },
+                    "performer": { "@id": "https://rogolabs.net/#jerry" },
+                    "workFeatured": {
+                        "@type": "CreativeWork",
+                        "name": "Why There Cannot Be Too Many CVEs Slides",
+                        "fileFormat": "application/pdf",
+                        "contentUrl": "https://rogolabs.net/Talks/Why-There-Cannot-Be-Too-Many-CVEs.pdf",
+                        "url": "https://rogolabs.net/Talks/Why-There-Cannot-Be-Too-Many-CVEs.pdf"
+                    },
+                    "description": "107,085 CVEs were published from 1 January to 30 November 2026, against 42,657 in the same window of 2025. Argues that there cannot be too many: a CVE ID is the name that KEV, EPSS and NVD all key on, so a missing one hides the bug from all three. Covers where the growth came from, why volume is not workload, and the four strongest objections.",
+                    "about": [
+                        "CVE Program",
+                        "CVE Volume",
+                        "Vulnerability Prioritization",
+                        "Vulnerability Management",
+                        "Cybersecurity"
+                    ],
+                    "url": "https://www.abertay.ac.uk/"
+                },
+                {
+                    "@type": "Event",
+                    "@id": "https://rogolabs.net/#event-abertay-srg-2026",
+                    "name": "The Year the CVE Forecast Broke",
+                    "startDate": "2026-12-02T13:30+00:00",
+                    "endDate": "2026-12-02T14:30+00:00",
+                    "eventStatus": "https://schema.org/EventCompleted",
+                    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                    "location": {
+                        "@type": "Place",
+                        "name": "Security Research Group, Abertay University",
+                        "address": {
+                            "@type": "PostalAddress",
+                            "addressLocality": "Dundee",
+                            "addressCountry": "GB"
+                        }
+                    },
+                    "performer": { "@id": "https://rogolabs.net/#jerry" },
+                    "workFeatured": {
+                        "@type": "CreativeWork",
+                        "name": "The Year the CVE Forecast Broke Slides",
+                        "fileFormat": "application/pdf",
+                        "contentUrl": "https://rogolabs.net/Talks/The-Year-the-CVE-Forecast-Broke.pdf",
+                        "url": "https://rogolabs.net/Talks/The-Year-the-CVE-Forecast-Broke.pdf"
+                    },
+                    "description": "A post-mortem of the 2026 CVE forecast, with data through 30 November 2026. FIRST forecast a median of 59,427 CVEs in February; 107,085 had been published by 30 November. Replays the February task with 32 ordinary single-series methods, all of which came in low, and shows that five CNAs made 57.0% of the growth.",
+                    "about": [
+                        "CVE Forecasting",
+                        "Time Series Analysis",
+                        "CVE Program",
+                        "Vulnerability Management",
+                        "Cybersecurity"
+                    ],
+                    "url": "https://github.com/RogoLabs/CVEForecastBroke"
+                },
+                {
+                    "@type": "Event",
                     "@id": "https://rogolabs.net/#event-vulnopticon-2026",
                     "name": "The CVE Panopticon: What Happens When the Prisoners Set the Standards?",
                     "startDate": "2026-09-24T10:30+02:00",
@@ -895,6 +1000,33 @@
                 <p class="section-sub">Conference presentations on vulnerability intelligence, CVE ecosystem health, and data-driven security.</p>
 
                 <div class="timeline" id="talks-timeline">
+
+                    <div class="talk-item">
+                        <div class="talk-meta">Dec 2026 · <a href="https://hacksoc.co.uk/" target="_blank" rel="noopener noreferrer" class="talk-venue">Ethical Hacking Society, Abertay University</a> · Dundee, UK</div>
+                        <div class="talk-title">You Found a Bug. Now Keep Quiet for 90 Days.</div>
+                        <p class="talk-abstract">Why vulnerability embargoes exist, how they break, and why the finder pays for the silence. Opens on Meltdown and Spectre, then takes four ways an embargo breaks through Kaminsky's DNS flaw, Log4Shell, Heartbleed and KRACK, and PHP2Shell in October 2026, which broke all four at once. Ends with how to set your own terms on a first disclosure.</p>
+                        <div class="talk-links">
+                            <a href="Talks/You-Found-a-Bug.pdf" target="_blank" rel="noopener noreferrer" class="talk-link">📄 Slides</a>
+                        </div>
+                    </div>
+
+                    <div class="talk-item">
+                        <div class="talk-meta">Dec 2026 · <a href="https://www.abertay.ac.uk/" target="_blank" rel="noopener noreferrer" class="talk-venue">Departmental Seminar, Abertay University</a> · Dundee, UK</div>
+                        <div class="talk-title">Why There Cannot Be Too Many CVEs</div>
+                        <p class="talk-abstract">107,085 CVEs were published from 1 January to 30 November 2026, against 42,657 in the same window of 2025. I argue that cannot be too many: a CVE ID is the name that KEV, EPSS and NVD all key on, so a missing one hides the bug from all three. Covers where the growth came from, why volume is not workload, and the four strongest objections.</p>
+                        <div class="talk-links">
+                            <a href="Talks/Why-There-Cannot-Be-Too-Many-CVEs.pdf" target="_blank" rel="noopener noreferrer" class="talk-link">📄 Slides</a>
+                        </div>
+                    </div>
+
+                    <div class="talk-item">
+                        <div class="talk-meta">Dec 2026 · <a href="https://www.abertay.ac.uk/" target="_blank" rel="noopener noreferrer" class="talk-venue">Security Research Group, Abertay University</a> · Dundee, UK</div>
+                        <div class="talk-title">The Year the CVE Forecast Broke</div>
+                        <p class="talk-abstract">A post-mortem of the 2026 CVE forecast. In February FIRST forecast a median of 59,427 CVEs for the year; by 30 November 107,085 had been published. I replayed the February task with 32 ordinary single-series methods and every one came in low. Five CNAs made 57.0% of the growth. I co-wrote FIRST's mid-year update, so I am not a bystander. Code and data at <a href="https://github.com/RogoLabs/CVEForecastBroke" target="_blank" rel="noopener noreferrer">github.com/RogoLabs/CVEForecastBroke</a>.</p>
+                        <div class="talk-links">
+                            <a href="Talks/The-Year-the-CVE-Forecast-Broke.pdf" target="_blank" rel="noopener noreferrer" class="talk-link">📄 Slides</a>
+                        </div>
+                    </div>
 
                     <div class="talk-item">
                         <div class="talk-meta">Sep 2026 · <a href="https://vulnopticon.org/program" target="_blank" rel="noopener noreferrer" class="talk-venue">VulnOptiCON 2026</a> · Luxembourg, LU</div>
