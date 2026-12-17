@@ -19,10 +19,5 @@ jobs:
       - name: Install Lighthouse CI
         run: npm install -g @lhci/cli@0.14.x
 
-      - name: Serve site and run Lighthouse
-        run: |
-          npx serve Web -l 8080 &
-          sleep 3
-          lhci autorun --collect.url=http://localhost:8080 \
-            --upload.target=temporary-public-storage
-        continue-on-error: true
+      - name: Run Lighthouse (thresholds in lighthouserc.json)
+        run: lhci autorun

@@ -14,9 +14,9 @@ A professional portfolio and project showcase for Jerry Gamblin, featuring cyber
 │   ├── icons/              # Favicons and app icons
 │   ├── sitemap.xml, robots.txt, manifest.json, 404.html
 ├── .github/workflows/
-│   ├── deploy.yml          # Deploys Web/ to GitHub Pages on push to main
-│   ├── link-check.yml      # Weekly lychee link check (reports only, does not fail)
-│   └── lighthouse.yml      # Lighthouse audit on pull requests
+│   ├── deploy.yml          # Validates HTML, then deploys Web/ to GitHub Pages on push to main
+│   ├── link-check.yml      # Weekly lychee link check (fails on broken links)
+│   └── lighthouse.yml      # Lighthouse audit on pull requests (thresholds in lighthouserc.json)
 ├── CNAME
 └── README.md
 ```
@@ -88,4 +88,4 @@ This site is automatically deployed to GitHub Pages using GitHub Actions. The wo
 
 ## License
 
-This project is open source and available under the [MIT License](LICENSE).
+This project is open source and available under the [Apache License 2.0](LICENSE).

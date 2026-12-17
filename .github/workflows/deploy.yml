@@ -28,11 +28,10 @@ jobs:
           node-version: 22
 
       - name: Install html-validate
-        run: npm install -g html-validate
+        run: npm install -g html-validate@11.29.0
 
       - name: Validate HTML
-        run: npx html-validate Web/index.html
-        continue-on-error: true
+        run: html-validate Web/index.html
 
   deploy:
     needs: validate
