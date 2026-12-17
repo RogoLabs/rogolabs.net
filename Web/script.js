@@ -1,11 +1,3 @@
-function debounce(fn, delay = 150) {
-    let timer;
-    return (...args) => {
-        clearTimeout(timer);
-        timer = setTimeout(() => fn(...args), delay);
-    };
-}
-
 // Development mode detection and helpers
 class DevModeHelper {
     constructor() {
@@ -49,7 +41,7 @@ class DevModeHelper {
         console.log(`Service Worker Support: ${'serviceWorker' in navigator ? '✅' : '❌'}`);
         
         if (protocol === 'file:') {
-            console.warn('📝 Tip: Use a local server for full functionality. See LOCAL_DEV.md');
+            console.warn('📝 Tip: Use a local server for full functionality. See README.md');
         }
         
         console.log('💡 Press Ctrl/Cmd + Shift + D for dev tools');
@@ -73,35 +65,37 @@ class DevModeHelper {
 
 class ThemeManager {
     constructor() {
-        this.theme = localStorage.getItem('theme') || 'dark';
-        this.themeToggle = document.getElementById('themeToggle');
-        this.themeIcon = document.getElementById('themeIcon');
         this.html = document.documentElement;
-        
-        this.init();
-    }
-    
-    init() {
-        this.setTheme(this.theme);
+        // The inline script in index.html has already set the starting theme
+        this.theme = this.html.getAttribute('data-theme') || 'dark';
+        this.themeToggle = document.getElementById('themeToggle');
+
         this.bindEvents();
         this.watchSystemTheme();
     }
-    
+
+    // Storage can be blocked; the toggle should still work for the current page
+    savedTheme() {
+        try {
+            return localStorage.getItem('theme');
+        } catch (e) {
+            return null;
+        }
+    }
+
+    saveTheme(theme) {
+        try {
+            localStorage.setItem('theme', theme);
+        } catch (e) {
+            // Not saved, so the next visit follows the system theme
+        }
+    }
+
     setTheme(theme) {
         this.theme = theme;
         this.html.setAttribute('data-theme', theme);
-        localStorage.setItem('theme', theme);
-        this.updateIcon();
-        
-        // Announce theme change for screen readers
-        this.announceThemeChange(theme);
     }
-    
-    updateIcon() {
-        const iconClass = this.theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-        this.themeIcon.className = iconClass;
-    }
-    
+
     announceThemeChange(theme) {
         const announcement = document.createElement('div');
         announcement.setAttribute('aria-live', 'polite');
@@ -109,21 +103,24 @@ class ThemeManager {
         announcement.className = 'sr-only';
         announcement.textContent = `Theme changed to ${theme} mode`;
         document.body.appendChild(announcement);
-        
+
         setTimeout(() => announcement.remove(), 1000);
     }
-    
+
     bindEvents() {
         this.themeToggle?.addEventListener('click', () => {
             const newTheme = this.theme === 'dark' ? 'light' : 'dark';
             this.setTheme(newTheme);
+            this.saveTheme(newTheme);
+            this.announceThemeChange(newTheme);
         });
     }
-    
+
+    // Follow the system theme until the visitor picks one
     watchSystemTheme() {
         const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
         mediaQuery.addEventListener('change', (e) => {
-            if (!localStorage.getItem('theme')) {
+            if (!this.savedTheme()) {
                 this.setTheme(e.matches ? 'dark' : 'light');
             }
         });
@@ -224,7 +221,10 @@ class NavigationManager {
             anchor.addEventListener('click', (e) => {
                 e.preventDefault();
                 const targetId = anchor.getAttribute('href');
-                if (targetId === '#') return;
+                if (targetId === '#') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                }
                 
                 const targetElement = document.querySelector(targetId);
                 if (targetElement) {
@@ -242,68 +242,11 @@ class NavigationManager {
     }
 }
 
-class IntersectionObserverManager {
+class PerformanceMonitor {
     constructor() {
-        this.observedElements = new Set();
-        this.init();
-    }
-    
-    init() {
-        // Lazy loading for images
-        this.setupLazyLoading();
-        
-        // Animation on scroll
-        this.setupScrollAnimations();
-        
-        // Performance monitoring
         this.setupPerformanceObserver();
     }
-    
-    setupLazyLoading() {
-        const images = document.querySelectorAll('img[data-src]');
-        
-        if ('IntersectionObserver' in window) {
-            const imageObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const img = entry.target;
-                        img.src = img.dataset.src;
-                        img.classList.remove('lazy');
-                        imageObserver.unobserve(img);
-                    }
-                });
-            });
-            
-            images.forEach(img => imageObserver.observe(img));
-        } else {
-            // Fallback for older browsers
-            images.forEach(img => {
-                img.src = img.dataset.src;
-                img.classList.remove('lazy');
-            });
-        }
-    }
-    
-    setupScrollAnimations() {
-        const animatedElements = document.querySelectorAll('.animate-on-scroll');
-        
-        if ('IntersectionObserver' in window) {
-            const animationObserver = new IntersectionObserver(
-                (entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('visible');
-                            animationObserver.unobserve(entry.target);
-                        }
-                    });
-                },
-                { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-            );
-            
-            animatedElements.forEach(el => animationObserver.observe(el));
-        }
-    }
-    
+
     setupPerformanceObserver() {
         if ('PerformanceObserver' in window) {
             const perfObserver = new PerformanceObserver((list) => {
@@ -334,7 +277,6 @@ class IntersectionObserverManager {
     }
 }
 
-// Enhanced link behavior
 class TalksToggle {
     constructor() {
         this.collapsedCount = 5;
@@ -383,42 +325,9 @@ class TalksToggle {
 
 class LinkManager {
     constructor() {
-        this.init();
-    }
-    
-    init() {
-        // Add loading states to external links
-        document.querySelectorAll('a[href^="http"]').forEach(link => {
-            link.addEventListener('click', (e) => this.handleExternalLink(e, link));
-        });
-        
-        // Add security attributes to external links
         this.secureExternalLinks();
     }
-    
-    handleExternalLink(e, link) {
-        // Add visual feedback
-        link.style.opacity = '0.7';
-        
-        // Add loading indicator if needed
-        const hasIcon = link.querySelector('i');
-        if (!hasIcon) {
-            const spinner = document.createElement('span');
-            spinner.className = 'loading-spinner';
-            spinner.setAttribute('aria-hidden', 'true');
-            link.appendChild(spinner);
-            
-            setTimeout(() => {
-                spinner.remove();
-                link.style.opacity = '1';
-            }, 1000);
-        } else {
-            setTimeout(() => {
-                link.style.opacity = '1';
-            }, 1000);
-        }
-    }
-    
+
     secureExternalLinks() {
         document.querySelectorAll('a[href^="http"]').forEach(link => {
             if (!link.getAttribute('rel')) {
@@ -454,7 +363,7 @@ class App {
             const moduleClasses = [
                 { name: 'ThemeManager', class: ThemeManager },
                 { name: 'NavigationManager', class: NavigationManager },
-                { name: 'IntersectionObserverManager', class: IntersectionObserverManager },
+                { name: 'PerformanceMonitor', class: PerformanceMonitor },
                 { name: 'LinkManager', class: LinkManager },
                 { name: 'TalksToggle', class: TalksToggle },
             ];
